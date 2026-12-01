@@ -9,6 +9,7 @@ A growing collection of reusable skills for AI agents. Each skill pairs a clear 
 | Skill | Purpose |
 | --- | --- |
 | [Research Skill](research-skill/SKILL.md) | Research complex questions, verify evidence, compare reports, and turn findings into grounded recommendations. |
+| [Stale Notes Audit](stale-notes-audit/SKILL.md) | Find notes, agent instructions, plans, and TODO comments that contradict the current code, then archive only what you approve. |
 
 ### Research you can trace
 
@@ -20,6 +21,15 @@ Research Skill takes a question from initial scope to a source-backed answer. It
 - **Review:** Check coverage, attribution, and limitations before delivery.
 
 > **Try it:** “Compare these two market reports, verify their key claims, and explain where their conclusions differ.”
+
+### Notes you can trust
+
+Stale Notes Audit checks project notes against the code and its git history, so agents stop following instructions that are no longer true. It works in two phases and never deletes anything.
+
+- **Report:** Read-only scan of `CLAUDE.md`, `AGENTS.md`, plans, and inline TODOs, with evidence for every finding.
+- **Archive:** After your approval in chat, move approved notes into `.claude/stale-archive/` with their full original text.
+
+> **Try it:** “Audit this repository for notes that no longer match the code, and show me the report before changing anything.”
 
 ## Start here
 
